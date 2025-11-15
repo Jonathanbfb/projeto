@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechWave - Inovação Tecnológica</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- CABEÇALHO -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-wave-square"></i>
+                <span>TechWave</span>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#carousel">Galeria</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- BANNER PRINCIPAL -->
+    <section class="banner">
+        <div class="banner-content">
+            <h1>Bem-vindo à TechWave</h1>
+            <p>Inovação e Tecnologia para o Futuro</p>
+            <button class="btn-primary">Explore Agora</button>
+        </div>
+    </section>
+
+    <!-- CARROSSEL DE IMAGENS -->
+    <section class="carousel-section" id="carousel">
+        <h2>Nossas Soluções Tecnológicas</h2>
+        <div class="carousel-container">
+            <button class="carousel-btn prev" onclick="moveCarousel(-1)">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            
+            <div class="carousel">
+                <div class="carousel-item active">
+                    <div class="carousel-image">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <div class="carousel-content">
+                        <h3>Cloud Computing</h3>
+                        <p>Soluções em nuvem escaláveis e seguras para sua empresa. Armazenamento e processamento de dados em tempo real.</p>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <div class="carousel-image">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="carousel-content">
+                        <h3>Segurança Digital</h3>
+                        <p>Proteção avançada contra ameaças cibernéticas. Sistema de defesa de múltiplas camadas para seus dados.</p>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <div class="carousel-image">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="carousel-content">
+                        <h3>Inteligência Artificial</h3>
+                        <p>Algoritmos inteligentes que aprendem e se adaptam. Automação de processos com IA de ponta.</p>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <div class="carousel-image">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <div class="carousel-content">
+                        <h3>Infraestrutura de Rede</h3>
+                        <p>Conexões rápidas e confiáveis para seu negócio. Tecnologia 5G e fibra óptica integrada.</p>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <div class="carousel-image">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="carousel-content">
+                        <h3>Desenvolvimento Mobile</h3>
+                        <p>Aplicativos modernos e responsivos para todas as plataformas. Experiência de usuário excepcional.</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="carousel-btn next" onclick="moveCarousel(1)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <!-- Indicadores do Carrossel -->
+        <div class="carousel-indicators">
+            <span class="indicator active" onclick="currentCarousel(0)"></span>
+            <span class="indicator" onclick="currentCarousel(1)"></span>
+            <span class="indicator" onclick="currentCarousel(2)"></span>
+            <span class="indicator" onclick="currentCarousel(3)"></span>
+            <span class="indicator" onclick="currentCarousel(4)"></span>
+        </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer class="footer" id="contato">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>TechWave</h4>
+                <p>Transformando ideias em soluções tecnológicas inovadoras.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Informações de Contato</h4>
+                <div class="contact-info">
+                    <p>
+                        <i class="fas fa-phone"></i>
+                        <span>Telefone: <strong>(11) 98765-4321</strong></span>
+                    </p>
+                    <p>
+                        <i class="fas fa-envelope"></i>
+                        <span>E-mail: <strong>contato@techwave.com</strong></span>
+                    </p>
+                    <p>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>São Paulo, SP - Brasil</span>
+                    </p>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Redes Sociais</h4>
+                <div class="social-links">
+                    <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 TechWave. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

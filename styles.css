@@ -1,0 +1,539 @@
+/* ==================== RESET E VARIÁVEIS ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --cor-primaria: #0052cc;
+    --cor-secundaria: #003d99;
+    --cor-destaque: #ff4444;
+    --cor-branco: #ffffff;
+    --cor-cinza-claro: #f5f5f5;
+    --cor-cinza-escuro: #333333;
+    --transicao: all 0.3s ease;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--cor-branco);
+    color: var(--cor-cinza-escuro);
+    line-height: 1.6;
+}
+
+/* ==================== CABEÇALHO ==================== */
+.header {
+    background: linear-gradient(135deg, var(--cor-primaria) 0%, var(--cor-secundaria) 100%);
+    color: var(--cor-branco);
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 15px rgba(0, 82, 204, 0.3);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 28px;
+    font-weight: bold;
+    gap: 10px;
+    cursor: pointer;
+    transition: var(--transicao);
+}
+
+.logo:hover {
+    transform: scale(1.05);
+    text-shadow: 0 0 15px rgba(255, 68, 68, 0.5);
+}
+
+.logo i {
+    color: var(--cor-destaque);
+    font-size: 32px;
+}
+
+.nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav a {
+    color: var(--cor-branco);
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transicao);
+    position: relative;
+}
+
+.nav a:hover {
+    color: var(--cor-destaque);
+}
+
+.nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--cor-destaque);
+    transition: width 0.3s ease;
+}
+
+.nav a:hover::after {
+    width: 100%;
+}
+
+/* ==================== BANNER PRINCIPAL ==================== */
+.banner {
+    background: linear-gradient(135deg, var(--cor-primaria) 0%, var(--cor-secundaria) 50%, #0040cc 100%);
+    color: var(--cor-branco);
+    padding: 100px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(255, 68, 68, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.banner-content {
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.banner h1 {
+    font-size: 48px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    animation: fadeInDown 0.8s ease;
+}
+
+.banner p {
+    font-size: 20px;
+    margin-bottom: 30px;
+    opacity: 0.95;
+    animation: fadeInUp 0.8s ease;
+}
+
+.btn-primary {
+    background-color: var(--cor-destaque);
+    color: var(--cor-branco);
+    border: none;
+    padding: 15px 40px;
+    font-size: 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: var(--transicao);
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(255, 68, 68, 0.4);
+}
+
+.btn-primary:hover {
+    background-color: #ff2222;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 68, 68, 0.6);
+}
+
+/* ==================== ANIMAÇÕES ==================== */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==================== SEÇÃO CARROSSEL ==================== */
+.carousel-section {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.carousel-section h2 {
+    text-align: center;
+    font-size: 36px;
+    color: var(--cor-primaria);
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.carousel-section h2::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, var(--cor-destaque), transparent);
+}
+
+.carousel-container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+}
+
+.carousel {
+    flex: 1;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.carousel-item {
+    display: none;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0, 82, 204, 0.15);
+    animation: slideIn 0.5s ease;
+}
+
+.carousel-item.active {
+    display: flex;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.carousel-image {
+    width: 40%;
+    background: linear-gradient(135deg, var(--cor-primaria) 0%, var(--cor-secundaria) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    position: relative;
+    overflow: hidden;
+}
+
+.carousel-image::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 68, 68, 0.1) 0%, transparent 70%);
+    animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.carousel-image i {
+    font-size: 80px;
+    color: var(--cor-branco);
+    position: relative;
+    z-index: 1;
+}
+
+.carousel-content {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.carousel-content h3 {
+    font-size: 28px;
+    color: var(--cor-primaria);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.carousel-content h3::before {
+    content: '';
+    width: 5px;
+    height: 25px;
+    background-color: var(--cor-destaque);
+    border-radius: 3px;
+}
+
+.carousel-content p {
+    color: #666;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.carousel-btn {
+    width: 50px;
+    height: 50px;
+    border: 2px solid var(--cor-primaria);
+    background-color: var(--cor-branco);
+    color: var(--cor-primaria);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    transition: var(--transicao);
+    flex-shrink: 0;
+}
+
+.carousel-btn:hover {
+    background-color: var(--cor-destaque);
+    border-color: var(--cor-destaque);
+    color: var(--cor-branco);
+    transform: scale(1.1);
+}
+
+/* ==================== INDICADORES ==================== */
+.carousel-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #ddd;
+    cursor: pointer;
+    transition: var(--transicao);
+}
+
+.indicator.active {
+    background-color: var(--cor-primaria);
+    width: 30px;
+    border-radius: 6px;
+}
+
+.indicator:hover {
+    background-color: var(--cor-destaque);
+}
+
+/* ==================== RODAPÉ ==================== */
+.footer {
+    background: linear-gradient(135deg, #002966 0%, var(--cor-primaria) 100%);
+    color: var(--cor-branco);
+    padding: 60px 20px 20px;
+    margin-top: 80px;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.footer-section h4 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: var(--cor-destaque);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-section h4::before {
+    content: '';
+    width: 4px;
+    height: 20px;
+    background-color: var(--cor-destaque);
+    border-radius: 2px;
+}
+
+.footer-section p {
+    font-size: 14px;
+    line-height: 1.8;
+    opacity: 0.9;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-info p {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: var(--transicao);
+    cursor: pointer;
+}
+
+.contact-info p:hover {
+    transform: translateX(5px);
+    color: var(--cor-destaque);
+}
+
+.contact-info i {
+    color: var(--cor-destaque);
+    font-size: 18px;
+    min-width: 20px;
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--cor-branco);
+    border-radius: 50%;
+    transition: var(--transicao);
+    border: 2px solid transparent;
+}
+
+.social-links a:hover {
+    background-color: var(--cor-destaque);
+    border-color: var(--cor-destaque);
+    transform: translateY(-5px);
+}
+
+.footer-bottom {
+    border-top: 2px solid rgba(255, 68, 68, 0.3);
+    padding-top: 20px;
+    text-align: center;
+    opacity: 0.85;
+}
+
+/* ==================== RESPONSIVIDADE ==================== */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav ul {
+        gap: 15px;
+    }
+
+    .banner h1 {
+        font-size: 32px;
+    }
+
+    .banner p {
+        font-size: 16px;
+    }
+
+    .carousel-item {
+        flex-direction: column;
+    }
+
+    .carousel-image {
+        width: 100%;
+        min-height: 200px;
+    }
+
+    .carousel-image i {
+        font-size: 60px;
+    }
+
+    .carousel-content {
+        padding: 20px;
+    }
+
+    .carousel-content h3 {
+        font-size: 20px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .carousel-container {
+        flex-wrap: wrap;
+    }
+
+    .carousel-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .banner h1 {
+        font-size: 24px;
+    }
+
+    .carousel-section h2 {
+        font-size: 24px;
+    }
+
+    .btn-primary {
+        padding: 12px 30px;
+        font-size: 16px;
+    }
+
+    .footer-section h4 {
+        font-size: 18px;
+    }
+
+    .contact-info p {
+        font-size: 13px;
+    }
+}
